@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1730 910" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9f2fd"/><stop offset=".5" stop-color="#dbe8fb"/><stop offset="1" stop-color="#d3e1f8"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#d5e5fc"/><stop offset="1" stop-color="#eaf2fe"/>
+    </linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#a9c5f3"/><stop offset=".5" stop-color="#c6d5f3"/><stop offset="1" stop-color="#eef3fe"/>
+    </linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bdd6f6"/><stop offset="1" stop-color="#e3eefc" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="low" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#f7fbff"/><stop offset=".45" stop-color="#c3d8f8"/><stop offset="1" stop-color="#e2ebfc"/>
+    </linearGradient>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="haze" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="60"/></filter>
+  </defs>
+  <path fill="url(#base)" d="M0 0h1730v910H0z"/>
+  <ellipse cx="560" cy="120" rx="420" ry="190" fill="#fff" opacity=".75" filter="url(#haze)"/>
+  <g filter="url(#soft)">
+    <path fill="url(#top)" d="M640 330C820 180 960 40 1090-40H1680C1560 90 1440 140 1310 180 1080 250 900 330 760 470Z"/>
+    <path fill="url(#right)" d="M1010 330C1160 180 1300 190 1440 130 1560 80 1610 20 1670-40H1770V600C1640 680 1500 660 1370 700 1180 720 1010 560 1010 330Z"/>
+    <path fill="url(#left)" d="M-40 340C80 440 150 500 260 540 420 620 520 760 560 950H-40Z"/>
+    <path fill="url(#low)" d="M520 950C680 800 860 770 1060 740 1340 700 1580 680 1770 560V950Z"/>
+  </g>
+  <path d="M1010 330C1160 180 1300 190 1440 130 1560 80 1610 20 1670-40" fill="none" stroke="#fff" stroke-width="5" opacity=".7" filter="url(#soft)"/>
+  <ellipse cx="1500" cy="800" rx="300" ry="120" fill="#fff" opacity=".45" filter="url(#haze)"/>
+</svg>

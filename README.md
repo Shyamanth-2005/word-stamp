@@ -27,7 +27,7 @@ You need Windows 10 or 11, [Git](https://git-scm.com/downloads), [Python 3.12](h
 3. Start it.
 
    ```powershell
-   .\Start.cmd
+   .\START.cmd
    ```
 
 4. Open http://127.0.0.1:7870 in your browser. Keep the terminal window open while you use the app.
@@ -39,7 +39,7 @@ The first time you press **Get timestamps**, the app downloads its timing model 
 1. Choose an audio file or drop it on the page.
 2. Paste the script exactly as it is spoken.
 3. Press **Get timestamps**. A 2.5 minute recording takes about a minute.
-4. Click any word to hear it, then copy or download the JSON.
+4. Copy or download the JSON.
 
 ```json
 {
@@ -61,7 +61,7 @@ The first time you press **Get timestamps**, the app downloads its timing model 
 
 Times are in seconds. A word is anything between spaces, so a lone dash is not counted.
 
-Every word in the script gets a time, even one the speaker skipped. Words with low confidence are outlined on the page, so check those by ear. Spoken numbers often score low even when their times are right.
+Every word in the script gets a time, even one the speaker skipped. Check words with low confidence by ear. Spoken numbers often score low even when their times are right.
 
 ### Use it from code
 
@@ -90,7 +90,6 @@ Edit `config.json`. Changes apply to the next run, except `host` and `port`, whi
 | `silence_db`                         | Loudness, relative to speech, below which audio counts as silence                                               |
 | `decimals`                           | Decimal places in the times                                                                                     |
 | `keep_punctuation`                   | `false` removes punctuation around words in the JSON                                                            |
-| `low_confidence`                     | Words below this are outlined on the page                                                                       |
 | `pronunciations`                     | How a word is spoken, for example `"Dr.": "doctor"`                                                             |
 | `symbols`                            | How symbols are read in each language                                                                           |
 
@@ -98,7 +97,7 @@ Edit `config.json`. Changes apply to the next run, except `host` and `port`, whi
 
 | Message                                   | What to do                                        |
 | ----------------------------------------- | ------------------------------------------------- |
-| The server is not reachable               | Run `Start.cmd` again and keep its window open    |
+| The server is not reachable               | Run `START.cmd` again and keep its window open    |
 | The script is too long for this recording | Check that the script and audio match             |
 | Cannot tell how a word is spoken          | Add the word to `pronunciations` in `config.json` |
 | The port is already in use                | Change `port` in `config.json` and restart        |

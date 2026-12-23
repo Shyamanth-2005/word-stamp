@@ -15,8 +15,7 @@ one_at_a_time = Lock()
 
 @app.get("/api/config")
 def public_config():
-    config = load_config()
-    return {key: config[key] for key in ("max_upload_mb", "low_confidence")}
+    return {"max_upload_mb": load_config()["max_upload_mb"]}
 
 
 @app.post("/api/align")

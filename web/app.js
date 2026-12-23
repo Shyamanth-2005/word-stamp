@@ -1,9 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const form = $("form"), drop = $("drop"), audioInput = $("audio"), player = $("player");
-let settings = { max_upload_mb: 200, low_confidence: 0.35 };
+let settings = { max_upload_mb: 200 };
 let result = null;
-let wordButtons = [];
-let current = -1;
 
 fetch("/api/config").then((reply) => reply.json()).then((loaded) => { settings = loaded; });
 
@@ -51,7 +49,7 @@ form.addEventListener("submit", async (event) => {
     showResult(data, file);
     setStatus("");
   } catch (error) {
-    setStatus(error instanceof TypeError ? "The server is not reachable. Run Start.cmd again." : error.message, true);
+    setStatus(error instanceof TypeError ? "The server is not reachable. Run START.cmd again." : error.message, true);
   } finally {
     clearInterval(timer);
     $("submit").disabled = false;
@@ -60,56 +58,63 @@ form.addEventListener("submit", async (event) => {
 
 function showResult(data, file) {
   result = data;
-  current = -1;
   $("total").textContent = data.total_words;
   $("duration").textContent = data.duration;
-  $("json").textContent = JSON.stringify(data, null, 2);
+  showJson(JSON.stringify(data, null, 2));
+  $("seek").max = data.duration;
   if (player.src) URL.revokeObjectURL(player.src);
   player.src = URL.createObjectURL(file);
-
-  wordButtons = data.words.map((entry) => {
-    const button = document.createElement("button");
-    const time = document.createElement("small");
-    button.type = "button";
-    button.className = "word";
-    button.classList.toggle("low", entry.confidence < settings.low_confidence);
-    time.textContent = `${entry.start.toFixed(2)}–${entry.end.toFixed(2)}`;
-    button.append(entry.word, time);
-    button.addEventListener("click", () => { player.currentTime = entry.start; player.play(); });
-    return button;
-  });
-  $("words").replaceChildren(...wordButtons);
-
-  const low = wordButtons.filter((button) => button.classList.contains("low")).length;
-  $("review").hidden = low === 0;
-  $("review").textContent = `${low} outlined ${low === 1 ? "word" : "words"} matched the audio less clearly. Click to listen and check.`;
+  showPosition();
   $("result").hidden = false;
   $("result").scrollIntoView({ block: "start" });
 }
 
-function highlight() {
-  if (!result) return;
-  const now = player.currentTime;
-  const index = result.words.findIndex((entry) => now >= entry.start && now < entry.end);
-  if (index !== current) {
-    wordButtons[current]?.classList.remove("now");
-    wordButtons[index]?.classList.add("now");
-    const list = $("words"), word = wordButtons[index];
-    if (word && (word.offsetTop < list.scrollTop + list.offsetTop
-        || word.offsetTop + word.offsetHeight > list.scrollTop + list.offsetTop + list.clientHeight)) {
-      list.scrollTop = word.offsetTop - list.offsetTop;
-    }
-    current = index;
-  }
-  if (!player.paused) requestAnimationFrame(highlight);
+function showJson(json) {
+  // Colour the keys. The text itself is unchanged, so copy and download can read it back.
+  $("json").replaceChildren(...json.split(/("\w+")(?=: )/).map((part, index) => {
+    if (index % 2 === 0) return part;
+    const key = document.createElement("b");
+    key.textContent = part;
+    return key;
+  }));
 }
-player.addEventListener("play", highlight);
-player.addEventListener("seeked", highlight);
+
+function clock(seconds) {
+  return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+}
+
+function showPosition() {
+  const now = Math.min(player.currentTime, result.duration);
+  $("time").textContent = `${clock(now)} / ${clock(result.duration)}`;
+  $("seek").value = now;
+  $("seek").style.setProperty("--fill", `${(now / result.duration) * 100}%`);
+  $("seek").setAttribute("aria-valuetext", $("time").textContent);
+}
+
+function followPlayback() {
+  showPosition();
+  if (!player.paused) requestAnimationFrame(followPlayback);
+}
+player.addEventListener("play", followPlayback);
+player.addEventListener("seeked", followPlayback);
+for (const type of ["play", "pause"]) {
+  player.addEventListener(type, () => {
+    $("play").classList.toggle("playing", !player.paused);
+    $("play").setAttribute("aria-label", player.paused ? "Play" : "Pause");
+  });
+}
+$("play").addEventListener("click", () => { player.paused ? player.play() : player.pause(); });
+$("seek").addEventListener("input", () => { player.currentTime = $("seek").value; });
+$("mute").addEventListener("click", () => {
+  player.muted = !player.muted;
+  $("mute").classList.toggle("muted", player.muted);
+  $("mute").setAttribute("aria-pressed", player.muted);
+});
 
 $("copy").addEventListener("click", async () => {
   await navigator.clipboard.writeText($("json").textContent);
-  $("copy").textContent = "Copied";
-  setTimeout(() => { $("copy").textContent = "Copy JSON"; }, 1500);
+  $("copy-label").textContent = "Copied";
+  setTimeout(() => { $("copy-label").textContent = "Copy JSON"; }, 1500);
 });
 
 $("download").addEventListener("click", () => {

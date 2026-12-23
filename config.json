@@ -12,7 +12,6 @@
   "silence_db": -38,
   "decimals": 3,
   "keep_punctuation": true,
-  "low_confidence": 0.35,
   "pronunciations": {
     "Dr.": "doctor",
     "St.": "saint"
