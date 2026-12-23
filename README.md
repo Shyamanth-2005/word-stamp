@@ -8,26 +8,60 @@ Word Stamp gives you the start and end time of every word in a recording. Add th
 
 ## Setup
 
-You need Windows 10 or 11, [Git](https://git-scm.com/downloads), [Python 3.12](https://www.python.org/downloads/) and about 3 GB of free disk space.
+Word Stamp runs on Windows, macOS and Linux. You need about 3 GB of free disk space, [Git](https://git-scm.com/downloads), [Python 3.12](https://www.python.org/downloads/) and one of these systems:
+
+| System  | Supported                                                     |
+| ------- | ------------------------------------------------------------- |
+| Windows | Windows 10 or 11, 64-bit                                      |
+| macOS   | macOS 14 or newer on Apple silicon (M1 or later), not Intel   |
+| Linux   | 64-bit, with glibc 2.28 or newer, such as Ubuntu 24.04        |
+
+On Ubuntu 24.04 you can install Git and Python support with `sudo apt install git python3.12-venv`.
 
 1. Download the project.
 
-   ```powershell
+   ```shell
    git clone https://github.com/Shyamanth-2005/word-stamp.git
    cd word-stamp
    ```
 
 2. Install what it needs. This takes a few minutes.
 
+   **Windows** (PowerShell)
+
    ```powershell
    py -3.12 -m venv .venv
    .venv\Scripts\python -m pip install -r requirements.txt
    ```
 
+   **macOS**
+
+   ```shell
+   python3.12 -m venv .venv
+   .venv/bin/python -m pip install -r requirements.txt
+   ```
+
+   **Linux**
+
+   ```shell
+   python3.12 -m venv .venv
+   .venv/bin/python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+   ```
+
+   The extra address picks the smaller processor-only version of PyTorch. Without it, Linux also downloads several gigabytes of graphics card files that the app does not use.
+
 3. Start it.
+
+   **Windows**
 
    ```powershell
    .\START.cmd
+   ```
+
+   **macOS and Linux**
+
+   ```shell
+   ./START.sh
    ```
 
 4. Open http://127.0.0.1:7870 in your browser. Keep the terminal window open while you use the app.
@@ -67,11 +101,11 @@ Every word in the script gets a time, even one the speaker skipped. Check words 
 
 With the app running, send a `POST` request to `/api/align`. The form fields are `audio`, `script` and `language` (`auto`, `en` or `ta`).
 
-```powershell
-curl.exe -F "audio=@speech.mp3" -F "script=<script.txt" -F "language=auto" http://127.0.0.1:7870/api/align
+```shell
+curl -F "audio=@speech.mp3" -F "script=<script.txt" -F "language=auto" http://127.0.0.1:7870/api/align
 ```
 
-Save `script.txt` as UTF-8.
+Save `script.txt` as UTF-8. In Windows PowerShell, type `curl.exe` instead of `curl`.
 
 ## Settings
 
@@ -97,7 +131,7 @@ Edit `config.json`. Changes apply to the next run, except `host` and `port`, whi
 
 | Message                                   | What to do                                        |
 | ----------------------------------------- | ------------------------------------------------- |
-| The server is not reachable               | Run `START.cmd` again and keep its window open    |
+| The server is not reachable               | Start the app again and keep its window open      |
 | The script is too long for this recording | Check that the script and audio match             |
 | Cannot tell how a word is spoken          | Add the word to `pronunciations` in `config.json` |
 | The port is already in use                | Change `port` in `config.json` and restart        |
@@ -106,6 +140,8 @@ Edit `config.json`. Changes apply to the next run, except `host` and `port`, whi
 
 | File             | Purpose                                              |
 | ---------------- | ---------------------------------------------------- |
+| `START.cmd`      | Starts the app on Windows                            |
+| `START.sh`       | Starts the app on macOS and Linux                    |
 | `server.py`      | Web page and API                                     |
 | `aligner.py`     | Matches words to the audio                           |
 | `script_text.py` | Splits the script and works out how each word sounds |

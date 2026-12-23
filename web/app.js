@@ -49,7 +49,7 @@ form.addEventListener("submit", async (event) => {
     showResult(data, file);
     setStatus("");
   } catch (error) {
-    setStatus(error instanceof TypeError ? "The server is not reachable. Run START.cmd again." : error.message, true);
+    setStatus(error instanceof TypeError ? "The server is not reachable. Start Word Stamp again." : error.message, true);
   } finally {
     clearInterval(timer);
     $("submit").disabled = false;
