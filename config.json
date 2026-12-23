@@ -8,6 +8,7 @@
   "phrase_pause_ms": 300,
   "min_pause_ms": 90,
   "start_lead_ms": 30,
+  "shift_ms": -40,
   "silence_db": -38,
   "decimals": 3,
   "keep_punctuation": true,

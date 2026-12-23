@@ -48,7 +48,13 @@ The first time you press **Get timestamps**, the app downloads its timing model 
   "duration": 151.249,
   "total_words": 344,
   "words": [
-    {"index": 1, "word": "About", "start": 0.05, "end": 0.37, "confidence": 0.999}
+    {
+      "index": 1,
+      "word": "About",
+      "start": 0.05,
+      "end": 0.37,
+      "confidence": 0.999
+    }
   ]
 }
 ```
@@ -71,47 +77,48 @@ Save `script.txt` as UTF-8.
 
 Edit `config.json`. Changes apply to the next run, except `host` and `port`, which need a restart.
 
-| Setting | Meaning |
-|---|---|
-| `host`, `port` | Address of the page |
-| `cpu_threads` | Processor threads used |
-| `max_upload_mb`, `max_audio_minutes` | Input limits. Memory use grows quickly with length |
-| `chunk_seconds` | Longest stretch of audio processed at once |
-| `phrase_pause_ms` | Pause length that separates phrases |
-| `min_pause_ms` | Shortest silence left out of the words around it |
-| `start_lead_ms` | Correction for the model reacting slightly after a sound begins |
-| `silence_db` | Loudness, relative to speech, below which audio counts as silence |
-| `decimals` | Decimal places in the times |
-| `keep_punctuation` | `false` removes punctuation around words in the JSON |
-| `low_confidence` | Words below this are outlined on the page |
-| `pronunciations` | How a word is spoken, for example `"Dr.": "doctor"` |
-| `symbols` | How symbols are read in each language |
+| Setting                              | Meaning                                                                                                         |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `host`, `port`                       | Address of the page                                                                                             |
+| `cpu_threads`                        | Processor threads used                                                                                          |
+| `max_upload_mb`, `max_audio_minutes` | Input limits. Memory use grows quickly with length                                                              |
+| `chunk_seconds`                      | Longest stretch of audio processed at once                                                                      |
+| `phrase_pause_ms`                    | Pause length that separates phrases                                                                             |
+| `min_pause_ms`                       | Shortest silence left out of the words around it                                                                |
+| `start_lead_ms`                      | Correction for the model reacting slightly after a sound begins                                                 |
+| `shift_ms`                           | Moves every time. Use a lower number, such as `-60`, if words appear late, or a higher one if they appear early |
+| `silence_db`                         | Loudness, relative to speech, below which audio counts as silence                                               |
+| `decimals`                           | Decimal places in the times                                                                                     |
+| `keep_punctuation`                   | `false` removes punctuation around words in the JSON                                                            |
+| `low_confidence`                     | Words below this are outlined on the page                                                                       |
+| `pronunciations`                     | How a word is spoken, for example `"Dr.": "doctor"`                                                             |
+| `symbols`                            | How symbols are read in each language                                                                           |
 
 ## Problems
 
-| Message | What to do |
-|---|---|
-| The server is not reachable | Run `Start.cmd` again and keep its window open |
-| The script is too long for this recording | Check that the script and audio match |
-| Cannot tell how a word is spoken | Add the word to `pronunciations` in `config.json` |
-| The port is already in use | Change `port` in `config.json` and restart |
+| Message                                   | What to do                                        |
+| ----------------------------------------- | ------------------------------------------------- |
+| The server is not reachable               | Run `Start.cmd` again and keep its window open    |
+| The script is too long for this recording | Check that the script and audio match             |
+| Cannot tell how a word is spoken          | Add the word to `pronunciations` in `config.json` |
+| The port is already in use                | Change `port` in `config.json` and restart        |
 
 ## Project files
 
-| File | Purpose |
-|---|---|
-| `server.py` | Web page and API |
-| `aligner.py` | Matches words to the audio |
+| File             | Purpose                                              |
+| ---------------- | ---------------------------------------------------- |
+| `server.py`      | Web page and API                                     |
+| `aligner.py`     | Matches words to the audio                           |
 | `script_text.py` | Splits the script and works out how each word sounds |
-| `web/` | The page |
-| `config.json` | Settings |
+| `web/`           | The page                                             |
+| `config.json`    | Settings                                             |
 
 ## Models
 
-| Model | Used for | Size | Licence |
-|---|---|---|---|
+| Model                                                                                              | Used for                                              | Size    | Licence                               |
+| -------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ------- | ------------------------------------- |
 | [MMS_FA](https://docs.pytorch.org/audio/stable/generated/torchaudio.pipelines.MMS_FA.html) by Meta | Matching each word to the audio, in English and Tamil | 1.26 GB | CC BY-NC 4.0, non-commercial use only |
 
 This is the only AI model in the app. It is a Wav2Vec2 speech model trained on 31,000 hours of audio in 1,130 languages, and it runs on the processor, so no graphics card is needed.
 
-The model reads Latin letters, so [uroman](https://github.com/isi-nlp/uroman) first converts Tamil script to Latin letters. Uroman is a rule-based tool, not a model.
+The model reads Latin letters, so [uroman](https://github.com/isi-nlp/uroman)

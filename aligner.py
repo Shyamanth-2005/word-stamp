@@ -140,6 +140,11 @@ def word_edges(spans, quiet, duration, min_pause, start_lead):
     return starts, ends
 
 
+def shifted(times, shift, duration):
+    """Move every time by the same amount, staying inside the recording."""
+    return [min(duration, max(0, time + shift)) for time in times]
+
+
 def align(source, script, language="auto", config=None):
     config = config or load_config()
     if not script or not script.strip():
@@ -164,6 +169,8 @@ def align(source, script, language="auto", config=None):
     spans = letter_spans(letter_probabilities(audio, ranges, config["chunk_seconds"]), letters)
     starts, ends = word_edges(spans, quiet, len(audio) / RATE,
                               config["min_pause_ms"] / 1000, config["start_lead_ms"] / 1000)
+    duration = len(audio) / RATE
+    starts, ends = (shifted(times, config["shift_ms"] / 1000, duration) for times in (starts, ends))
 
     rows = []
     for index, (word, start, end, span) in enumerate(zip(words, starts, ends, spans), 1):
