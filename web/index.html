@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Stamp</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Word Stamp</h1>
+      <p>Add a recording and its script. Get the start and end of every word as JSON.</p>
+    </header>
+
+    <form id="form" class="glass">
+      <div class="source">
+        <label id="drop" class="drop">
+          <input id="audio" type="file" accept="audio/*,.mp3,.mpeg,.wav,.m4a,.flac,.ogg" required>
+          <strong id="file-name">Choose audio</strong>
+          <span id="file-note">or drop it here</span>
+        </label>
+        <fieldset>
+          <legend>Language</legend>
+          <label><input type="radio" name="language" value="auto" checked><span>Auto</span></label>
+          <label><input type="radio" name="language" value="en"><span>English</span></label>
+          <label><input type="radio" name="language" value="ta"><span lang="ta">தமிழ்</span></label>
+        </fieldset>
+      </div>
+      <div class="script">
+        <label for="script">Script</label>
+        <textarea id="script" name="script" required spellcheck="false"
+                  placeholder="Paste exactly what is spoken, in English or Tamil"></textarea>
+      </div>
+      <button id="submit" class="primary">Get timestamps</button>
+      <p id="status" role="status"></p>
+    </form>
+
+    <section id="result" class="glass" hidden>
+      <div class="summary">
+        <p><strong id="total"></strong> words</p>
+        <p><strong id="duration"></strong> seconds</p>
+        <div class="actions">
+          <button id="copy" type="button">Copy JSON</button>
+          <button id="download" type="button" class="primary">Download JSON</button>
+        </div>
+      </div>
+      <audio id="player" controls></audio>
+      <p id="review" class="note" hidden></p>
+      <div id="words" class="words"></div>
+      <details>
+        <summary>View JSON</summary>
+        <pre id="json" tabindex="0"></pre>
+      </details>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

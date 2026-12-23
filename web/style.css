@@ -1,0 +1,149 @@
+:root {
+  --ink: #14302f;
+  --muted: #48605e;
+  --accent: #b3321f;
+  --glass: rgb(255 255 255 / 52%);
+  --field: rgb(255 255 255 / 58%);
+  --line: rgb(20 48 47 / 16%);
+  --edge: rgb(255 255 255 / 85%);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font: 16px/1.5 "Segoe UI Variable Text", "Nirmala UI", "Noto Sans Tamil", system-ui, sans-serif;
+  background:
+    radial-gradient(48rem 34rem at 8% -6%, #8fc9bf, transparent 70%),
+    radial-gradient(44rem 36rem at 102% 22%, #f3c79a, transparent 70%),
+    radial-gradient(52rem 38rem at 40% 112%, #a5cfd8, transparent 70%),
+    #e6eeea;
+  background-attachment: fixed;
+}
+
+main { max-width: 960px; margin: 0 auto; padding: 56px 24px 72px; }
+header { margin-bottom: 28px; }
+h1 {
+  margin: 0;
+  font: 400 clamp(2rem, 5vw, 2.75rem)/1.15 "Sitka Heading", "Sitka", Georgia, serif;
+  letter-spacing: -0.015em;
+}
+header p { margin: 8px 0 0; color: var(--muted); }
+
+.glass {
+  padding: 24px;
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: inset 0 1px 0 #fff, 0 24px 60px -28px rgb(20 48 47 / 38%);
+}
+
+form { display: grid; grid-template-columns: 260px 1fr; gap: 20px; }
+.source, .script { display: flex; flex-direction: column; min-width: 0; }
+.source { gap: 20px; }
+
+.drop {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  padding: 16px;
+  text-align: center;
+  border: 1.5px dashed rgb(20 48 47 / 32%);
+  border-radius: var(--radius);
+  background: var(--field);
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.drop:hover, .drop.over { border-color: var(--accent); background: rgb(255 255 255 / 80%); }
+.drop strong { max-width: 100%; font-weight: 600; overflow-wrap: anywhere; }
+.drop span { color: var(--muted); font-size: 14px; }
+.drop input, fieldset input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+fieldset { display: flex; margin: 0; padding: 4px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--field); }
+legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+fieldset label { flex: 1; cursor: pointer; }
+fieldset span { display: block; padding: 6px 4px; border-radius: 10px; text-align: center; font-size: 14px; }
+fieldset input:checked + span { background: var(--ink); color: #fff; }
+
+.script label { margin-bottom: 6px; font-weight: 600; }
+textarea {
+  flex: 1;
+  min-height: 240px;
+  padding: 14px 16px;
+  resize: vertical;
+  color: inherit;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--field);
+}
+textarea::placeholder { color: var(--muted); }
+
+button {
+  padding: 10px 18px;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  cursor: pointer;
+  transition: filter .15s, background .15s;
+}
+button:hover { background: #fff; }
+.primary { color: #fff; border-color: transparent; background: var(--accent); }
+.primary:hover { background: var(--accent); filter: brightness(1.1); }
+button:disabled { opacity: .55; cursor: wait; }
+#submit { grid-column: 1 / -1; padding: 13px; }
+#status { grid-column: 1 / -1; margin: 0; color: var(--muted); }
+#status:empty { display: none; }
+#status.error { color: var(--accent); font-weight: 600; }
+
+:is(button, textarea, summary, pre, .word):focus-visible,
+.drop:focus-within, fieldset input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+#result { margin-top: 24px; }
+.summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; }
+.summary p { margin: 0; color: var(--muted); }
+.summary strong { color: var(--ink); font: 400 2rem/1.2 "Sitka Heading", "Sitka", Georgia, serif; }
+.actions { display: flex; gap: 8px; margin-left: auto; }
+audio { display: block; width: 100%; margin: 20px 0; }
+.note { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+.words, pre { scrollbar-width: thin; scrollbar-color: rgb(20 48 47 / 35%) transparent; }
+.words { display: flex; flex-wrap: wrap; gap: 4px; max-height: 420px; overflow-y: auto; padding: 4px; }
+.word { padding: 4px 8px; text-align: left; font-weight: 400; border-color: transparent; background: transparent; }
+.word small { display: block; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.word.low { border: 1px dashed var(--accent); }
+.word.now { color: #fff; background: var(--ink); }
+.word.now small { color: rgb(255 255 255 / 80%); }
+
+details { margin-top: 16px; }
+summary { width: max-content; cursor: pointer; font-weight: 600; }
+pre {
+  max-height: 360px;
+  overflow: auto;
+  margin: 12px 0 0;
+  padding: 16px;
+  font: 13px/1.55 "Cascadia Code", Consolas, "Nirmala UI", monospace;
+  border-radius: var(--radius);
+  background: var(--field);
+}
+
+@media (max-width: 720px) {
+  main { padding: 32px 16px 48px; }
+  .glass { padding: 16px; border-radius: 20px; }
+  form { grid-template-columns: 1fr; }
+  .actions { width: 100%; margin-left: 0; }
+  .actions button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
