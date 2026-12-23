@@ -105,8 +105,13 @@ Edit `config.json`. Changes apply to the next run, except `host` and `port`, whi
 | `script_text.py` | Splits the script and works out how each word sounds |
 | `web/` | The page |
 | `config.json` | Settings |
-| `test_timestamps.py` | Tests. Run with `.venv\Scripts\python -X utf8 -m unittest` |
 
-## Credits
+## Models
 
-Timing uses Meta's [MMS forced alignment model](https://docs.pytorch.org/audio/stable/generated/torchaudio.pipelines.MMS_FA.html), licensed CC BY-NC 4.0 for non-commercial use only. Tamil letters are read with [uroman](https://github.com/isi-nlp/uroman).
+| Model | Used for | Size | Licence |
+|---|---|---|---|
+| [MMS_FA](https://docs.pytorch.org/audio/stable/generated/torchaudio.pipelines.MMS_FA.html) by Meta | Matching each word to the audio, in English and Tamil | 1.26 GB | CC BY-NC 4.0, non-commercial use only |
+
+This is the only AI model in the app. It is a Wav2Vec2 speech model trained on 31,000 hours of audio in 1,130 languages, and it runs on the processor, so no graphics card is needed.
+
+The model reads Latin letters, so [uroman](https://github.com/isi-nlp/uroman) first converts Tamil script to Latin letters. Uroman is a rule-based tool, not a model.

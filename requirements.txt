@@ -1,6 +1,5 @@
 av==16.1.0
 fastapi==0.168.4
-httpx2==2.18.1
 num2words==0.5.14
 numpy==2.5.5
 python-multipart==0.0.37
